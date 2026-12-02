@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Countdown to Meghalaya · The Abode of the Clouds</title>
+  <meta name="description" content="Counting down to our trip to Meghalaya — living root bridges, waterfalls, crystal rivers and the culture of the Khasi, Jaintia and Garo hills." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <!-- Social preview (shows up when you share the link on WhatsApp etc.) -->
+  <meta property="og:title" content="Countdown to Meghalaya ☁️" />
+  <meta property="og:description" content="Arriving 24 Jan 2027, 5:10 AM. Into the abode of the clouds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Laitlum_Canyon.jpg?width=1200" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700;9..144,900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero" id="top">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="sun" id="sun" aria-hidden="true"></div>
+
+    <!-- Layered hills: far → near. Clouds sit between layers, like real Khasi mornings. -->
+    <div class="scene" aria-hidden="true">
+      <svg class="layer l1" data-depth="0.08" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 260 C 120 200 220 230 330 190 S 560 150 700 200 S 930 130 1080 180 S 1320 150 1440 190 V400 H0Z"/></svg>
+      <div class="cloud c1"></div><div class="cloud c2"></div>
+      <svg class="layer l2" data-depth="0.16" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 300 C 160 230 260 280 420 240 S 640 210 760 260 S 1010 200 1180 250 S 1360 230 1440 250 V400 H0Z"/></svg>
+      <div class="cloud c3"></div><div class="cloud c4"></div>
+      <svg class="layer l3" data-depth="0.26" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 330 C 140 290 300 320 450 290 S 700 300 860 280 S 1120 320 1260 290 S 1400 300 1440 300 V400 H0Z"/></svg>
+      <div class="cloud c5"></div>
+      <svg class="layer l4" data-depth="0.4" viewBox="0 0 1440 400" preserveAspectRatio="none">
+        <path d="M0 360 C 200 330 360 350 520 340 S 860 320 1000 345 S 1300 330 1440 340 V400 H0Z"/>
+        <!-- pine ridge -->
+        <g class="pines">
+          <path d="M80 345 l14 -40 l14 40z M110 342 l10 -28 l10 28z M1210 338 l16 -46 l16 46z M1245 340 l11 -30 l11 30z M1275 342 l9 -24 l9 24z M640 336 l12 -34 l12 34z M664 338 l8 -22 l8 22z"/>
+        </g>
+      </svg>
+      <div class="cloud c6"></div>
+    </div>
+    <canvas id="rain" aria-hidden="true"></canvas>
+
+    <nav class="topbar">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M8 20a6 6 0 0 1 1-11.9A8 8 0 0 1 24 6a6 6 0 0 1 9 5.2A4.5 4.5 0 0 1 32 20z"/></svg>
+        <span>megh<b>·</b>alaya</span>
+      </a>
+      <ul class="navlinks">
+        <li><a href="#places">Places</a></li>
+        <li><a href="#people">People</a></li>
+        <li><a href="#food">Food</a></li>
+        <li><a href="#words">Words</a></li>
+        <li><a href="#pack">Pack</a></li>
+      </ul>
+      <button class="chip" id="rainToggle" aria-pressed="false" title="Shortcut: R">
+        <span aria-hidden="true">🌧</span> <span class="lbl">Sohra mode</span>
+      </button>
+    </nav>
+
+    <div class="hero-content">
+      <p class="eyebrow reveal">Khublei · Mitela · Welcome</p>
+      <h1 class="title reveal">
+        <span class="t-main">Meghalaya</span>
+        <span class="t-sub">into the abode of the clouds</span>
+      </h1>
+
+      <div class="countdown reveal" id="countdown" role="timer" aria-label="Countdown to arrival">
+        <div class="unit"><span class="num" id="d">--</span><span class="lab">days</span></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit"><span class="num" id="h">--</span><span class="lab">hours</span></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit"><span class="num" id="m">--</span><span class="lab">minutes</span></div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit"><span class="num" id="s">--</span><span class="lab">seconds</span></div>
+      </div>
+      <p class="sr-only" id="srCountdown" aria-live="polite"></p>
+
+      <div class="arrived" id="arrived" hidden>
+        <p class="big">Khublei, Meghalaya.</p>
+        <p>We made it. Go find the clouds. ☁️</p>
+      </div>
+
+      <p class="arrival reveal" id="arrivalLine">Arriving <time datetime="2027-01-24T05:10:00+05:30">Sunday, 24 January 2027 · 5:10 AM IST</time></p>
+
+      <div class="dawn reveal" aria-label="Journey progress">
+        <div class="dawn-track"><div class="dawn-fill" id="dawnFill"></div><div class="dawn-sun" id="dawnSun"></div></div>
+        <div class="dawn-labels"><span>🌑 the day we started counting</span><span id="dawnPct">0%</span><span>🌄 dawn in the hills</span></div>
+      </div>
+
+      <div class="actions reveal">
+        <button class="btn" id="icsBtn">📅 Add to calendar</button>
+        <button class="btn ghost" id="shareBtn">🔗 Share countdown</button>
+      </div>
+    </div>
+
+    <a class="scrollcue" href="#numbers" aria-label="Scroll down"><span></span></a>
+  </header>
+
+  <!-- ===================== TICKER ===================== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Khublei</span><i>✦</i><span>Living root bridges</span><i>✦</i><span>Sohra</span><i>✦</i><span>Mawsynram</span><i>✦</i><span>Jadoh</span><i>✦</i><span>Dawki</span><i>✦</i><span>Wangala</span><i>✦</i><span>Laitlum</span><i>✦</i><span>Shillong</span><i>✦</i><span>Mitela</span><i>✦</i>
+      <span>Khublei</span><i>✦</i><span>Living root bridges</span><i>✦</i><span>Sohra</span><i>✦</i><span>Mawsynram</span><i>✦</i><span>Jadoh</span><i>✦</i><span>Dawki</span><i>✦</i><span>Wangala</span><i>✦</i><span>Laitlum</span><i>✦</i><span>Shillong</span><i>✦</i><span>Mitela</span><i>✦</i>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===================== NUMBERS ===================== -->
+    <section class="section" id="numbers">
+      <div class="wrap">
+        <p class="kicker">The wait, in other units</p>
+        <div class="stats">
+          <div class="stat reveal"><b id="stSleeps">--</b><span>sleeps left</span></div>
+          <div class="stat reveal"><b id="stWeekends">--</b><span>weekends to survive</span></div>
+          <div class="stat reveal"><b id="stChai">--</b><span>cups of chai (at 3 a day)</span></div>
+          <div class="stat reveal"><b id="stBeats">--</b><span>heartbeats, roughly</span></div>
+        </div>
+        <p class="note reveal">Fun timing: we land <b>3 days after Meghalaya Day</b> (21 Jan — statehood in 1972) and we'll be there for <b>Republic Day</b> on the 26th. Arriving at 5:10 AM means catching the hills at first light.</p>
+      </div>
+    </section>
+
+    <!-- ===================== PLACES ===================== -->
+    <section class="section dark" id="places">
+      <div class="wrap">
+        <p class="kicker">Places waiting for us</p>
+        <h2 class="h2 reveal">Roots that hold rivers.<br/>Water you can see through.</h2>
+        <p class="lead reveal">Tap any photo to open it. January is the dry season, so waterfalls run thinner, but the skies are clear, the rivers are glassy and the treks aren't muddy.</p>
+        <div class="gallery" id="gallery"><!-- filled by main.js from the PLACES list --></div>
+      </div>
+    </section>
+
+    <!-- ===================== PEOPLE ===================== -->
+    <section class="section" id="people">
+      <div class="wrap">
+        <p class="kicker">The people of the hills</p>
+        <h2 class="h2 reveal">Three hills, three peoples.</h2>
+        <div class="tribes">
+          <article class="tribe reveal" style="--accent: var(--rose)">
+            <div class="pattern" aria-hidden="true"></div>
+            <h3>Khasi</h3>
+            <p class="where">Khasi Hills · Shillong, Sohra, Mawlynnong</p>
+            <p>The largest community in the state. They are matrilineal: children take the mother's clan name, and the youngest daughter, the <em>khadduh</em>, traditionally looks after the ancestral home. You'll see women in the <em>jainsem</em>, a draped cloth pinned at the shoulders.</p>
+          </article>
+          <article class="tribe reveal" style="--accent: var(--gold)">
+            <div class="pattern" aria-hidden="true"></div>
+            <h3>Jaintia <small>(Pnar)</small></h3>
+            <p class="where">Jaintia Hills · Jowai, Dawki</p>
+            <p>Close relatives of the Khasi, also matrilineal. Their best-known festival is <em>Behdienkhlam</em> in July in Jowai, a monsoon festival held to drive away sickness. The Umngot river at Dawki flows through their hills.</p>
+          </article>
+          <article class="tribe reveal" style="--accent: var(--amber)">
+            <div class="pattern" aria-hidden="true"></div>
+            <h3>Garo <small>(A·chik)</small></h3>
+            <p class="where">Garo Hills · Tura, Nokrek</p>
+            <p>The Garo also trace descent through the mother. <em>Wangala</em>, the "festival of a hundred drums", gives thanks to the sun god Saljong after the harvest, with long oval drums and dancers in feathered headgear.</p>
+          </article>
+        </div>
+
+        <div class="split">
+          <figure class="split-img reveal">
+            <img loading="lazy" data-commons="Khasi_Married_Couple.jpg" alt="An elderly Khasi couple chatting" />
+            <figcaption>Everyday life in the Khasi Hills · <a href="https://commons.wikimedia.org/wiki/File:Khasi_Married_Couple.jpg" target="_blank" rel="noopener">Wann Majaw, CC0</a></figcaption>
+          </figure>
+          <div class="split-text">
+            <h3 class="h3 reveal">Engineers who grow their bridges</h3>
+            <p class="reveal">Khasi and Jaintia villagers guide the aerial roots of rubber fig trees (<em>Ficus elastica</em>) across streams, sometimes using betel-nut trunks as scaffolding. Over decades the roots fuse and thicken into bridges that can carry dozens of people and keep getting <em>stronger</em> with age. Unlike steel, they don't rust in one of the wettest places on Earth.</p>
+            <h3 class="h3 reveal">Shillong rocks</h3>
+            <p class="reveal">Shillong is often called India's rock capital. Live music, church choirs and guitar shops are everywhere, and Lou Majaw's yearly Bob Dylan birthday gig has run for decades. Expect a good café playlist.</p>
+            <h3 class="h3 reveal">Kwai: hospitality in a leaf</h3>
+            <p class="reveal">Betel nut with betel leaf and lime (<em>kwai</em>) is offered to guests as a sign of welcome. If someone offers you some, that means you're welcome there.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FESTIVALS ===================== -->
+    <section class="section dark" id="festivals">
+      <div class="wrap">
+        <p class="kicker">A year in the hills</p>
+        <h2 class="h2 reveal">Festival calendar</h2>
+        <div class="timeline" id="timeline">
+          <div class="months" aria-hidden="true">
+            <span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span>
+          </div>
+          <div class="trip-marker" title="Our trip"><span>us ✈</span></div>
+          <ol class="events">
+            <li style="--m:0.7"><b>Meghalaya Day</b><span>21 Jan · statehood, 1972</span></li>
+            <li style="--m:3.35"><b>Shad Suk Mynsiem</b><span>Apr · Khasi "dance of joyful hearts", Shillong</span></li>
+            <li style="--m:6.4"><b>Behdienkhlam</b><span>Jul · Jaintia, Jowai</span></li>
+            <li style="--m:9.6"><b>Wangala</b><span>Oct–Nov · Garo hundred drums</span></li>
+            <li style="--m:10.2"><b>Nongkrem</b><span>Autumn · Khasi, Smit</span></li>
+            <li style="--m:11.7"><b>Christmas</b><span>Dec · Shillong lights up</span></li>
+          </ol>
+        </div>
+        <p class="note">We miss the big dance festivals, but January brings clear views and cold, bright mornings. Festival dates follow local calendars, so check before planning around one.</p>
+      </div>
+    </section>
+
+    <!-- ===================== FOOD ===================== -->
+    <section class="section" id="food">
+      <div class="wrap">
+        <p class="kicker">Taste of the hills</p>
+        <h2 class="h2 reveal">What to eat</h2>
+        <div class="foods">
+          <div class="food reveal"><span class="em">🍚</span><h4>Jadoh</h4><p>Red rice cooked with meat (usually pork) and turmeric. The Khasi comfort-food classic.</p></div>
+          <div class="food reveal"><span class="em">🖤</span><h4>Doh Neiiong</h4><p>Pork in a dark, nutty black-sesame gravy. Eat it with jadoh.</p></div>
+          <div class="food reveal"><span class="em">🫘</span><h4>Tungrymbai</h4><p>Fermented soybean, pungent and full of umami. Try it at least once.</p></div>
+          <div class="food reveal"><span class="em">🍘</span><h4>Pumaloi</h4><p>Steamed rice-powder cake, the hills' answer to idli.</p></div>
+          <div class="food reveal"><span class="em">🍯</span><h4>Pukhlein</h4><p>Sweet fried rice-flour cake made with jaggery. Have it with tea.</p></div>
+          <div class="food reveal"><span class="em">🐟</span><h4>Nakham Bitchi</h4><p>A Garo soup made with dried fish and chilli. Warming on a cold day.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WORDS ===================== -->
+    <section class="section dark" id="words">
+      <div class="wrap">
+        <p class="kicker">Say it like a local</p>
+        <h2 class="h2 reveal">Tap a card to flip it</h2>
+        <div class="cards" id="cards">
+          <button class="card"><span class="front">Khublei</span><span class="back"><b>Thank you / greetings</b><small>Khasi · the word you'll use most</small></span></button>
+          <button class="card"><span class="front">Khublei shibun</span><span class="back"><b>Thank you very much</b><small>Khasi</small></span></button>
+          <button class="card"><span class="front">Kumno?</span><span class="back"><b>How? / How's it going?</b><small>Khasi · casual hello</small></span></button>
+          <button class="card"><span class="front">Mitela</span><span class="back"><b>Thank you</b><small>Garo</small></span></button>
+          <button class="card"><span class="front">Kong / Bah</span><span class="back"><b>Polite "sister" / "brother"</b><small>Khasi · use before a name, e.g. "Kong Mary"</small></span></button>
+          <button class="card"><span class="front">Sohra</span><span class="back"><b>Local name for Cherrapunji</b><small>Locals will appreciate it</small></span></button>
+        </div>
+        <p class="note">Learned from guides and phrasebooks. Locals will happily correct your pronunciation.</p>
+      </div>
+    </section>
+
+    <!-- ===================== JANUARY ===================== -->
+    <section class="section" id="january">
+      <div class="wrap two">
+        <div>
+          <p class="kicker">Meghalaya in January</p>
+          <h2 class="h2 reveal">Cold mornings, clear skies</h2>
+          <ul class="facts">
+            <li class="reveal"><b>🌡 ~3–20 °C</b> around the Sohra plateau. Mornings are properly cold, and so is a 5 AM arrival.</li>
+            <li class="reveal"><b>☀️ Dry season.</b> Waterfalls are thinner (Seven Sisters mostly runs in the monsoon), but the views are wide open.</li>
+            <li class="reveal"><b>💧 Dawki is at its clearest</b> in winter, the season when boats seem to float on air.</li>
+            <li class="reveal"><b>🥾 Steps.</b> The Double Decker trek from Tyrna is thousands of stone steps each way. Go early, carry water.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="kicker">Travel kindly</p>
+          <h2 class="h2 reveal">House rules of the hills</h2>
+          <ul class="facts">
+            <li class="reveal"><b>🌳 Sacred groves</b> like Mawphlang: nothing (not a leaf, not a twig) leaves the forest.</li>
+            <li class="reveal"><b>🚯 Mawlynnong</b> keeps itself spotless by community effort. Carry your trash out with you.</li>
+            <li class="reveal"><b>📸 Ask first</b> before photographing people, especially elders and at religious sites.</li>
+            <li class="reveal"><b>💵 Carry cash.</b> Village entry fees, boatmen and small eateries often don't take cards.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PACK ===================== -->
+    <section class="section dark" id="pack">
+      <div class="wrap">
+        <p class="kicker">Don't forget</p>
+        <h2 class="h2 reveal">Packing list <small id="packCount" class="count"></small></h2>
+        <div class="packbar"><div id="packFill"></div></div>
+        <ul class="checklist" id="checklist"><!-- filled by main.js --></ul>
+        <div class="addrow">
+          <input id="packInput" type="text" placeholder="Add your own item…" maxlength="60" aria-label="New packing item" />
+          <button class="btn" id="packAdd">Add</button>
+          <button class="btn ghost" id="packReset" title="Uncheck everything">Reset</button>
+        </div>
+        <p class="note">Your ticks are saved in this browser only.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="bigfoot">See you in the clouds. ☁️</p>
+      <p>Photos are hot-linked from <a href="https://commons.wikimedia.org/wiki/Category:Meghalaya" target="_blank" rel="noopener">Wikimedia Commons</a>. Each caption links to the photo's page with its author and license. Illustrations are hand-drawn SVG.</p>
+      <p class="tiny">Psst: type <kbd>khublei</kbd> anywhere on the page. Press <kbd>R</kbd> for rain.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <figure>
+      <img id="lbImg" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Next photo">›</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
